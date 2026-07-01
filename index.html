@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>💖 Sen uchun 💖</title>
+    <style>
+        /* ===== UMUMIY ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== ASOSIY KONTEYNER ===== */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* ===== KATTA YURAK ===== */
+        .big-heart {
+            font-size: 120px;
+            animation: pulse 1.5s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 40px rgba(255, 0, 100, 0.6));
+            cursor: pointer;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+
+        .big-heart:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes pulse {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* ===== MATN ===== */
+        .text {
+            color: #fff;
+            font-size: 28px;
+            margin-top: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 0, 100, 0.5);
+        }
+
+        .text span {
+            color: #ff3366;
+            font-weight: 700;
+        }
+
+        /* ===== YURAKCHALAR KONTEYNERI ===== */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* ===== HAR BIR YURAKCHA ===== */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: floatUp linear forwards;
+            opacity: 0;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== SPARKLE (YALTIRASH) ===== */
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            animation: sparkleAnim 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== TUGMA ===== */
+        .btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff3366, #ff6b8a);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px rgba(255, 0, 100, 0.4);
+            letter-spacing: 1px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 0, 100, 0.7);
+        }
+
+        /* ===== MOBIL MOSLASHUV ===== */
+        @media (max-width: 600px) {
+            .big-heart {
+                font-size: 80px;
+            }
+            .text {
+                font-size: 20px;
+            }
+            .btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- YURAKCHALAR UCHUN JOY -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- ASOSIY KONTENT -->
+    <div class="container">
+        <div class="big-heart" id="bigHeart">❤️</div>
+        <div class="text">
+            Sen uchun <span>💖</span> <br>
+            Dunyodagi eng go'zal qizga!
+        </div>
+        <button class="btn" id="startBtn">✨ Yurakchalar yog'sin ✨</button>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // Yurakcha emojilari
+        const heartEmojis = ['❤️', '💖', '💗', '💓', '💕', '♥️', '💘', '💝', '💟', '❣️'];
+
+        // ===== 1 TA YURAKCHA YARATISH =====
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+            // Tasodifiy joy, o'lcham va tezlik
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 30 + 16) + 'px';
+            const duration = Math.random() * 4 + 3;
+            heart.style.animationDuration = duration + 's';
+
+            heartsContainer.appendChild(heart);
+
+            // Animatsiya tugagach o'chirish
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // ===== YURAKCHALARNI YOG'DIRISH =====
+        let intervalId;
+
+        function startHearts() {
+            if (intervalId) clearInterval(intervalId);
+
+            // 50 ta yurakcha birdaniga
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+
+            // Har 200ms da yangi yurakcha
+            intervalId = setInterval(createHeart, 200);
+        }
+
+        // ===== KATTA YURAKKA BOSGANDA =====
+        document.getElementById('bigHeart').addEventListener('click', function() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 30);
+            }
+        });
+
+        // ===== TUGMA BOSILGANDA =====
+        document.getElementById('startBtn').addEventListener('click', function() {
+            startHearts();
+            this.textContent = '💖 Yana ham ko\'proq!';
+            this.style.background = 'linear-gradient(135deg, #ff6b8a, #ff3366)';
+            document.getElementById('bigHeart').style.animation = 'pulse 0.8s ease-in-out infinite';
+        });
+
+        // ===== SAHIFA YUKLANGANDA AVTOMAT =====
+        window.addEventListener('load', function() {
+            setTimeout(startHearts, 1000);
+        });
+
+        // ===== SPARKLE EFFEKT (YALTIRASH) =====
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = (Math.random() * 5) + 's';
+            sparkle.style.width = (Math.random() * 8 + 2) + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.background = `hsl(${Math.random() * 60 + 320}, 100%, 70%)`;
+            document.body.appendChild(sparkle);
+        }
+
+        // 30 ta sparkle yaratish
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createSparkle, i * 100);
+        }
+    </script>
+
+</body>
+</html>
